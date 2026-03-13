@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies Bazar – Official Platforms</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-main: #060712;
+        --bg-elevated: #0f101d;
+        --bg-elevated-soft: #151627;
+        --accent: #f5c76b;
+        --accent-soft: rgba(245, 199, 107, 0.16);
+        --accent-strong: #ffde8b;
+        --text-main: #f4f4f7;
+        --text-muted: #9b9bb3;
+        --border-subtle: rgba(255, 255, 255, 0.06);
+        --error: #ff6b81;
+        --shadow-soft: 0 22px 60px rgba(0, 0, 0, 0.75);
+        --radius-lg: 22px;
+        --radius-md: 14px;
+        --radius-pill: 999px;
+        --transition-fast: 160ms ease-out;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        background: radial-gradient(
+          circle at top left,
+          #1d2035 0,
+          #060712 42%,
+          #000 100%
+        );
+        color: var(--text-main);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 28px 18px 32px;
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      .app-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 26px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: radial-gradient(
+          circle at 20% 0,
+          #ffffff 0,
+          #f5c76b 30%,
+          #aa7b2b 80%
+        );
+        color: #171717;
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-weight: 700;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+      }
+
+      .brand-text h1 {
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-size: clamp(1.5rem, 2vw, 1.8rem);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin: 0 0 4px;
+      }
+
+      .brand-text p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      .app-main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr);
+        gap: 26px;
+      }
+
+      .hero {
+        background: linear-gradient(
+          135deg,
+          rgba(245, 199, 107, 0.16),
+          transparent
+        );
+        border-radius: var(--radius-lg);
+        padding: 28px 24px 22px;
+        border: 1px solid rgba(245, 199, 107, 0.22);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .hero h2 {
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-size: clamp(1.9rem, 3vw, 2.4rem);
+        margin: 0 0 8px;
+      }
+
+      .hero p {
+        margin: 0 0 20px;
+        color: var(--text-muted);
+        max-width: 540px;
+        font-size: 0.96rem;
+      }
+
+      .search-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: stretch;
+        margin-bottom: 10px;
+      }
+
+      .search-input-wrapper {
+        flex: 1 1 220px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(7, 8, 19, 0.9);
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 4px 14px 4px 14px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      }
+
+      .search-input-wrapper:focus-within {
+        border-color: var(--accent-strong);
+        box-shadow: 0 0 0 1px rgba(245, 199, 107, 0.4),
+          0 16px 32px rgba(0, 0, 0, 0.7);
+      }
+
+      .search-icon {
+        font-size: 1rem;
+        opacity: 0.85;
+      }
+
+      .search-input-wrapper input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text-main);
+        font-size: 0.98rem;
+      }
+
+      .search-input-wrapper input::placeholder {
+        color: rgba(155, 155, 179, 0.9);
+      }
+      .primary-button {
+        border: none;
+        outline: none;
+        cursor: pointer;
+        padding: 10px 22px;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(135deg, #f8dd9f, #f5c76b, #e9a33a);
+        color: #1a1305;
+        font-weight: 600;
+        font-size: 0.94rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), filter var(--transition-fast);
+        white-space: nowrap;
+      }
+
+      .primary-button:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.04);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.95);
+      }
+
+      .primary-button:active {
+        transform: translateY(0);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      }
+
+      .helper-text {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .results-section {
+        margin-top: 12px;
+        background: linear-gradient(
+          145deg,
+          rgba(8, 9, 22, 0.96),
+          rgba(10, 11, 26, 0.98)
+        );
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        padding: 22px 20px 18px;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.8);
+      }
+
+      .results-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .results-header h3 {
+        margin: 0;
+        font-size: 1rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .results-count {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .movie-card {
+        background: radial-gradient(
+          circle at top left,
+          rgba(245, 199, 107, 0.18),
+          #121325 52%
+        );
+        border-radius: var(--radius-md);
+        padding: 14px 14px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.9);
+        position: relative;
+        overflow: hidden;
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), border-color var(--transition-fast),
+          background 220ms ease-out;
+      }
+
+      .movie-card::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: radial-gradient(
+          circle at 0 0,
+          rgba(245, 199, 107, 0.25),
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 220ms ease-out;
+        pointer-events: none;
+      }
+
+      .movie-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(245, 199, 107, 0.55);
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.95);
+      }
+
+      .movie-card:hover::before {
+        opacity: 1;
+      }
+
+      .movie-layout {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 6px;
+      }
+
+      .movie-poster {
+        width: 92px;
+        height: 138px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: radial-gradient(
+          circle at top,
+          rgba(245, 199, 107, 0.35),
+          #151627 55%
+        );
+        border: 1px solid rgba(245, 199, 107, 0.38);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9);
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .movie-poster img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .movie-poster-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        text-align: center;
+        font-size: 0.7rem;
+        color: var(--accent-strong);
+      }
+
+      .movie-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .movie-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .movie-year {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .movie-meta {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .chip {
+        font-size: 0.72rem;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(245, 199, 107, 0.5);
+        background: rgba(12, 13, 26, 0.9);
+        color: var(--accent-strong);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .rating {
+        font-size: 0.8rem;
+        color: var(--accent-strong);
+      }
+
+      .platform-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .platform-pill {
+        font-size: 0.74rem;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(245, 199, 107, 0.1);
+        color: var(--accent-strong);
+        border: 1px solid rgba(245, 199, 107, 0.35);
+      }
+
+      .platform-pill--rent {
+        background: rgba(79, 193, 176, 0.08);
+        border-color: rgba(79, 193, 176, 0.45);
+        color: #abf1e4;
+      }
+
+      .platform-pill--buy {
+        background: rgba(119, 180, 255, 0.08);
+        border-color: rgba(119, 180, 255, 0.45);
+        color: #cae1ff;
+      }
+
+      .availability-note {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 28px 12px 10px;
+        color: var(--text-muted);
+      }
+
+      .empty-state h4 {
+        margin: 0 0 6px;
+        font-size: 0.98rem;
+        color: var(--text-main);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(245, 199, 107, 0.16);
+        border: 1px solid rgba(245, 199, 107, 0.4);
+        font-size: 0.75rem;
+        color: var(--accent-strong);
+      }
+
+      .pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--accent-strong);
+        margin-right: 6px;
+      }
+
+      .app-footer {
+        margin-top: 26px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        text-align: center;
+        opacity: 0.85;
+      }
+
+      @media (max-width: 720px) {
+        .page-shell {
+          padding: 20px 16px 26px;
+        }
+
+        .app-header {
+          margin-bottom: 18px;
+        }
+
+        .brand-text h1 {
+          font-size: 1.3rem;
+        }
+
+        .hero {
+          padding: 20px 16px 16px;
+        }
+
+        .results-section {
+          padding: 18px 14px 14px;
+        }
+
+        .search-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .primary-button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    a{
+text-decoration:none;
+color:inherit;
+}
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">MB</div>
+          <div class="brand-text">
+            <h1>Movies Bazar</h1>
+            <p>Find the official platform to watch any movie.</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="hero">
+          <h2>Search. Discover. Watch Legally.</h2>
+          <p>
+            Type a movie title and instantly see the official streaming and
+            rental platforms where it’s available.
+          </p>
+
+          <form class="search-bar" id="search-form">
+            <div class="search-input-wrapper">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                id="search-input"
+                placeholder='Search for a movie, e.g. "Inception"'
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="primary-button">Find Platforms</button>
+          </form>
+
+          <div class="helper-text">
+            Curated demo data for popular titles. You can expand it with a real
+            API later.
+          </div>
+        </section>
+
+        <section class="results-section">
+          <header class="results-header">
+            <h3>Results</h3>
+            <span id="results-count" class="results-count">No search yet</span>
+          </header>
+          <div id="results-grid" class="results-grid">
+            <!-- Movie cards will be injected here -->
+          </div>
+          <div id="empty-state" class="empty-state">
+            <h4>Start with a movie title</h4>
+            <p>
+              Try something like <span class="pill">Inception</span>,
+              <span class="pill">The Dark Knight</span>, or
+              <span class="pill">La La Land</span>.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>
+          Designed for a luxurious, distraction-free experience. Data here is
+          sample-only; always double‑check availability on the platform.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+    const OTT_LINKS = {
+  "Netflix": "https://www.netflix.com",
+  "Amazon Prime Video": "https://www.primevideo.com",
+  "Prime Video": "https://www.primevideo.com",
+  "Disney+ Hotstar": "https://www.hotstar.com",
+  "Hotstar": "https://www.hotstar.com",
+  "ZEE5": "https://www.zee5.com",
+  "SUN NXT": "https://www.sunnxt.com",
+  "Apple TV": "https://tv.apple.com",
+  "YouTube": "https://www.youtube.com",
+  "Google Play Movies": "https://play.google.com/store/movies"
+};
+      const MOVIES = [
+        {
+          title: "Inception",
+          year: 2010,
+          rating: "8.8",
+          type: "Sci‑Fi, Thriller",
+          poster:
+            "https://cdn.shopify.com/s/files/1/1416/8662/products/inception_2010_imax_original_film_art_2000x.jpg?v=1551890318",
+          subscription: ["Netflix", "Amazon Prime Video"],
+          rent: ["Apple TV", "YouTube", "Google Play Movies"],
+          buy: ["Apple TV", "Google Play Movies"],
+          note: "Availability may differ by region and over time.",
+        },
+        {
+          title: "The Dark Knight",
+          year: 2008,
+          rating: "9.0",
+          type: "Action, Crime",
+          poster:
+            "https://tse1.mm.bing.net/th/id/OIP.WmAOimriPaRv0-iGoatQQAHaK2?w=768&h=1126&rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: ["Max (HBO)", "Netflix"],
+          rent: ["Apple TV", "YouTube"],
+          buy: ["Apple TV", "Google Play Movies"],
+          note: "Check UHD/4K options on supporting platforms.",
+        },
+        {
+          title: "La La Land",
+          year: 2016,
+          rating: "8.0",
+          type: "Musical, Romance",
+          poster:
+            "https://image.tmdb.org/t/p/w342/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+          subscription: ["Netflix"],
+          rent: ["Apple TV", "Amazon Prime Video"],
+          buy: ["Apple TV", "Google Play Movies"],
+          note: "Bonus features may vary across stores.",
+        },
+        {
+          title: "Interstellar",
+          year: 2014,
+          rating: "8.6",
+          type: "Sci‑Fi, Adventure",
+          poster:
+            "https://cdna.artstation.com/p/assets/images/images/063/201/604/large/ian-papa-inter.jpg?1684955718",
+          subscription: ["Paramount+", "Amazon Prime Video"],
+          rent: ["Apple TV", "YouTube"],
+          buy: ["Apple TV", "Google Play Movies"],
+          note: "Best experienced in the highest resolution available.",
+        },
+        {
+          title: "Parasite",
+          year: 2019,
+          rating: "8.5",
+          type: "Drama, Thriller",
+          poster:
+            "https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+          subscription: ["Hulu"],
+          rent: ["Apple TV", "Amazon Prime Video"],
+          buy: ["Apple TV", "Google Play Movies"],
+          note: "Subtitled and dubbed versions may differ per service.",
+        },
+        {
+          title: "Dune",
+          year: 2021,
+          rating: "8.0",
+          type: "Sci‑Fi, Epic",
+          poster:
+            "https://image.tmdb.org/t/p/w342/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
+          subscription: ["Max (HBO)"],
+          rent: ["Apple TV", "YouTube", "Google Play Movies"],
+          buy: ["Apple TV", "Amazon Prime Video"],
+          note:
+            "Some platforms carry both theatrical and extended cuts.",
+        },
+        // South Indian – new / popular launches (sample data)
+        {
+          title: "Pushpa: The Rise",
+          year: 2021,
+          rating: "7.6",
+          type: "Telugu, Action, Drama",
+          poster:
+            "https://tse2.mm.bing.net/th/id/OIP.XM5IbShFmhCGCBkP2jZXUQHaNK?w=720&h=1280&rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: ["Amazon Prime Video"],
+          rent: ["YouTube", "Google Play Movies"],
+          buy: ["YouTube"],
+          note: "Available in multiple languages; check audio options on each platform.",
+        },
+        {
+          title: "RRR",
+          year: 2022,
+          rating: "8.0",
+          type: "Telugu, Action, Period Drama",
+          poster:
+            "https://i.pinimg.com/736x/3d/eb/90/3deb906f44df54314f54235fbb874f19.jpg",
+          subscription: ["Netflix", "ZEE5"],
+          rent: ["YouTube", "Google Play Movies"],
+          buy: ["YouTube"],
+          note: "Different cuts and languages may exist per region.",
+        },
+        {
+          title: "Vikram",
+          year: 2022,
+          rating: "8.3",
+          type: "Tamil, Action, Thriller",
+          poster:
+            "https://th.bing.com/th/id/R.06cbc7cb79539e6c88ddd2c753729899?rik=NfthmUu4klo9tA&riu=http%3a%2f%2fwww.impawards.com%2fintl%2findia%2f2022%2fposters%2fvikram_xlg.jpg&ehk=sJhzfYTWyjr%2fJRVS%2fQIfB%2fHIz9m%2fERar3xsJ4qvxjYs%3d&risl=&pid=ImgRaw&r=0",
+          subscription: ["Disney+ Hotstar"],
+          rent: ["ZEE5", "YouTube"],
+          buy: ["YouTube"],
+          note: "Dolby Atmos / 4K availability can differ by device.",
+        },
+        {
+          title: "Leo",
+          year: 2023,
+          rating: "7.1",
+          type: "Tamil, Action, Thriller",
+          poster:
+            "https://tse2.mm.bing.net/th/id/OIP.td5WFgSnJaUDUKHn4f8nJQHaRA?w=892&h=2048&rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: ["Netflix"],
+          rent: ["Amazon Prime Video", "YouTube"],
+          buy: ["Amazon Prime Video"],
+          note: "Regional language dubs may not be present on all services.",
+        },
+        {
+          title: "Jawan",
+          year: 2023,
+          rating: "7.0",
+          type: "Pan‑India, Action, Thriller",
+          poster:
+            "https://tse4.mm.bing.net/th/id/OIP.Uw9pmx4ACmz-iJk1uY2YSAHaJH?rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: ["Netflix"],
+          rent: ["YouTube", "Google Play Movies"],
+          buy: ["YouTube"],
+          note: "Pan‑India release with multiple South Indian language tracks.",
+        },
+        {
+          title: "Salaar: Part 1 – Ceasefire",
+          year: 2023,
+          rating: "6.5",
+          type: "Telugu, Action",
+          poster:
+            "https://m.media-amazon.com/images/M/MV5BNTU0ZjYxOWItOWViMC00YWVlLWJlMGUtZjc1YWU0NTlhY2ZhXkEyXkFqcGc@._V1_.jpg",
+          subscription: ["Disney+ Hotstar"],
+          rent: ["Amazon Prime Video", "YouTube"],
+          buy: ["Amazon Prime Video"],
+          note: "Check for UHD streams and original Telugu audio.",
+        },
+        // Tamil – 2024 highlights (sample data, platforms subject to change)
+        {
+          title: "GOAT",
+          year: 2024,
+          rating: "8.0",
+          type: "Tamil, Action",
+          poster:
+             "https://tse1.explicit.bing.net/th/id/OIP.ZSWd_1trh25JgX3WU3pdqQHaLH?rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Major 2024 Tamil release. Streaming platforms and digital rights may vary by region and time.",
+        },
+        {
+          title: "Amaran",
+          year: 2024,
+          rating: "7.8",
+          type: "Tamil, Action, Drama",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "2024 Tamil action‑drama. Check latest OTT announcements for official platforms.",
+        },
+        {
+          title: "Vettaiyan",
+          year: 2024,
+          rating: "7.9",
+          type: "Tamil, Action, Thriller",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Star‑led thriller. Streaming and rental availability depends on your country.",
+        },
+        {
+          title: "Maharaja",
+          year: 2024,
+          rating: "8.2",
+          type: "Tamil, Thriller, Drama",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Critically acclaimed thriller. Search on major OTT apps for the most up‑to‑date platforms.",
+        },
+        {
+          title: "Indian 2",
+          year: 2024,
+          rating: "7.2",
+          type: "Tamil, Action, Political Thriller",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Big‑budget sequel. Digital rights and streaming platforms can change over time.",
+        },
+        {
+          title: "Raayan",
+          year: 2024,
+          rating: "7.4",
+          type: "Tamil, Action, Crime",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Tamil crime‑action film. Confirm OTT availability directly on your preferred platform.",
+        },
+        {
+          title: "Avengers Endgame",
+          year: 2019,
+          rating: "8.4",
+          type: "Action,Adventure, Sceintific",
+          poster:
+              "https://tse1.mm.bing.net/th/id/OIP.Iz6fhsuI-mX-ixaR7HajxgHaKb?rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: ["Disney hotstar"],
+          rent: [],
+          buy: [],
+          note:
+            "Part of the Aranmanai horror‑comedy franchise. Platforms differ across regions.",
+        },
+        {
+          title: "Kanguva",
+          year: 2024,
+          rating: "7.5",
+          type: "Tamil, Historical, Action",
+          poster:
+                  "https://tse4.mm.bing.net/th/id/OIP.wRpWxOtNoamgFHCJogv4mwHaJV?w=1190&h=1500&rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: ["NETFLIX"],
+          rent: [],
+          buy: [],
+          note:
+            "Pan‑India period action film. Look up current OTT status for your country.",
+        },
+        {
+          title: "Demonte Colony 2",
+          year: 2024,
+          rating: "7.0",
+          type: "Tamil, Horror, Thriller",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Sequel to Demonte Colony. OTT platforms may update after theatrical run.",
+        },
+        {
+          title: "Ayalaan",
+          year: 2024,
+          rating: "7.0",
+          type: "Tamil, Sci‑Fi, Adventure",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Family‑friendly sci‑fi title. Check leading streaming services for latest availability.",
+        },
+        // Tamil – 2025 highlights (sample data, many details still evolving)
+        {
+          title: "Coolie",
+          year: 2025,
+          rating: "8.1",
+          type: "Tamil, Action, Mass Entertainer",
+          poster:
+               "https://images.filmibeat.com/ph-big/2025/07/coolie1752132400_1.jpeg",
+          subscription: ["Amazon prime"],
+          rent: [],
+          buy: [],
+          note:
+            "Highly anticipated 2025 release. Official streaming platforms will be announced closer to or after release.",
+        },
+        {
+          title: "Mahavatar Narsimha",
+          year: 2025,
+          rating: "7.8",
+          type: "Tamil, Mythological, Action",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Mythology‑inspired film. Confirm OTT options on authorised apps once available.",
+        },
+        {
+          title: "Good Bad Ugly",
+          year: 2025,
+          rating: "7.3",
+          type: "Tamil, Action, Thriller",
+          poster:
+              "https://tse1.mm.bing.net/th/id/OIP.-UxhjeEtPR-3_mRRaf7mcAHaI7?w=700&h=844&rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: ["NETFLIX"],
+          rent: [],
+          buy: [],
+          note:
+            "Action‑packed thriller. Platforms and cuts can differ by language and region.",
+        },
+        {
+          title: "Dragon",
+          year: 2025,
+          rating: "7.6",
+          type: "Tamil, Fantasy, Action",
+          poster:
+              "https://tse4.mm.bing.net/th/id/OIP.R7RtpWmgmFQxzrBgRxufhQHaLC?w=500&h=745&rs=1&pid=ImgDetMain&o=7&rm=3",
+          subscription: ["NETFLIX"],
+          rent: [],
+          buy: [],
+          note:
+            "Fantasy‑action biggie. Streaming information is typically announced post‑release.",
+        },
+        {
+          title: "Vidaamuyarchi",
+          year: 2025,
+          rating: "7.9",
+          type: "Tamil, Action, Thriller",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Stylish action‑thriller. Check major OTT services for latest availability.",
+        },
+        {
+          title: "Kuberaa",
+          year: 2025,
+          rating: "7.4",
+          type: "Tamil, Action, Drama",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Star‑driven drama. Digital rights can vary across languages and territories.",
+        },
+        {
+          title: "Dude",
+          year: 2025,
+          rating: "7.0",
+          type: "Tamil, Comedy, Drama",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Comedy‑drama title. Please verify official streaming platforms at time of viewing.",
+        },
+        {
+          title: "Retro",
+          year: 2025,
+          rating: "7.2",
+          type: "Tamil, Period, Drama",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Period‑set film with retro flavour. Availability is dependent on OTT deals.",
+        },
+        {
+          title: "Thug Life",
+          year: 2025,
+          rating: "7.5",
+          type: "Tamil, Action, Crime",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "High‑profile action film. Look for official sources for accurate streaming info.",
+        },
+        {
+          title: "Tourist Family",
+          year: 2025,
+          rating: "7.1",
+          type: "Tamil, Comedy, Family",
+          subscription: [],
+          rent: [],
+          buy: [],
+          note:
+            "Family‑oriented comedy. OTT platforms may add it after theatrical/TV run.",
+        },
+      ];
+
+      const form = document.getElementById("search-form");
+      const input = document.getElementById("search-input");
+      const resultsGrid = document.getElementById("results-grid");
+      const resultsCount = document.getElementById("results-count");
+      const emptyState = document.getElementById("empty-state");
+
+      function normalize(value) {
+        return value.trim().toLowerCase();
+      }
+
+      function searchMovies(query) {
+        const normalizedQuery = normalize(query);
+        if (!normalizedQuery) {
+          return [];
+        }
+
+        return MOVIES.filter((movie) =>
+          normalize(movie.title).includes(normalizedQuery)
+        );
+      }
+
+      function clearResults() {
+        resultsGrid.innerHTML = "";
+      }
+
+      function renderMovies(list) {
+        clearResults();
+
+        if (!list.length) {
+          resultsCount.textContent = "No matches found";
+          emptyState.innerHTML =
+            '<h4>No official platforms found</h4><p>Try a different title or check directly on your favourite streaming service.</p>';
+          emptyState.style.display = "block";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        resultsCount.textContent =
+          list.length === 1 ? "1 result" : `${list.length} results`;
+
+        list.forEach((movie) => {
+          const card = document.createElement("article");
+          card.className = "movie-card";
+
+          const subscriptionPlatforms = movie.subscription || [];
+          const rentPlatforms = movie.rent || [];
+          const buyPlatforms = movie.buy || [];
+
+          const hasAnyPlatforms =
+            subscriptionPlatforms.length ||
+            rentPlatforms.length ||
+            buyPlatforms.length;
+
+          const platformHtml = hasAnyPlatforms
+            ? `
+              ${subscriptionPlatforms
+                .map(
+                  (p) =>
+                    `<a href="${OTT_LINKS[p] || '#'}" target="_blank">
+<span class="platform-pill" title="Included with subscription">${p}</span>
+</a>`
+          
+                )
+                .join("")}
+              ${rentPlatforms
+                .map(
+                  (p) =>
+                    `<a href="${OTT_LINKS[p] || '#'}" target="_blank">
+<span class="platform-pill platform-pill--rent" title="Available to rent">${p}</span>
+</a>`
+                )
+                .join("")}
+              ${buyPlatforms
+                .map(
+                  (p) =>
+                    `<a href="${OTT_LINKS[p] || '#'}" target="_blank">
+<span class="platform-pill platform-pill--buy" title="Available to buy">${p}</span>
+</a>`
+                )
+                .join("")}
+            `
+            : `
+              <span class="platform-pill platform-pill--rent" title="Check major OTT apps">
+                OTT details not final – search on Netflix, Amazon Prime Video, Disney+ Hotstar, Sun NXT, or other official apps.
+              </span>
+            `;
+
+          card.innerHTML = `
+            <div class="movie-layout">
+              <div class="movie-poster">
+                ${
+                  movie.poster
+                    ? `<img src="${movie.poster}" alt="${movie.title} official poster" loading="lazy" />`
+                    : `<div class="movie-poster-fallback">
+                        <div>${movie.title}</div>
+                        <div>${movie.year}</div>
+                      </div>`
+                }
+              </div>
+              <div>
+                <div class="movie-header">
+                  <div>
+                    <div class="movie-title">${movie.title}</div>
+                    <div class="movie-year">${movie.year} · ${movie.type}</div>
+                  </div>
+                  <div class="rating">IMDb ${movie.rating}</div>
+                </div>
+
+                <div class="movie-meta">
+                  <span class="chip">Official Platforms</span>
+                </div>
+
+                <div class="platform-list">
+                  ${platformHtml}
+                </div>
+
+                <div class="availability-note">
+                  ${
+                    movie.note ||
+                    "Availability can change. Always confirm on the platform before watching."
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+
+          resultsGrid.appendChild(card);
+        });
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = input.value;
+
+        if (!query.trim()) {
+          resultsCount.textContent = "Please enter a movie title";
+          return;
+        }
+
+        const results = searchMovies(query);
+        renderMovies(results);
+      });
+
+      input.addEventListener("input", () => {
+        const query = input.value;
+        if (!query.trim()) {
+          clearResults();
+          resultsCount.textContent = "No search yet";
+          emptyState.style.display = "block";
+        }
+      });
+    </script>
+  </body>
+</html>
+
